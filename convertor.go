@@ -34,6 +34,7 @@ type Record struct {
 	Title        string          `json:"title,omitempty"`
 }
 
+// Core function responseible to map excel cell values to pre-modeled struct
 func mapToStruct(r io.Reader) ([]Record, error) {
 	f, err := excelize.OpenReader(r)
 	if err != nil {
@@ -101,6 +102,7 @@ func mapToStruct(r io.Reader) ([]Record, error) {
 	return records, nil
 }
 
+// Returns json
 func ToJSON(r io.Reader) ([]byte, error) {
 	s, err := mapToStruct(r)
 	if err != nil {
@@ -110,6 +112,7 @@ func ToJSON(r io.Reader) ([]byte, error) {
 	return json.MarshalIndent(s, "", " ")
 }
 
+// Write json to output file
 func ExportToJSON(r io.Reader, output string) error {
 	recs, err := mapToStruct(r)
 	if err != nil {
